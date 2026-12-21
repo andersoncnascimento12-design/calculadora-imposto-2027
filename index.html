@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QBYH180Y77"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QBYH180Y77');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imposto 1800 — Quanto eu vou pagar em 2027?</title>
+<meta name="description" content="Simule quanto você paga por mês em 2027 como PF, nanoempreendedor, MEI ou Simples Nacional. Sem cadastro, com fontes oficiais.">
+<meta name="theme-color" content="#08080a">
+<style>
+:root{
+  --bg:#08080a;--panel:#121217;--panel2:#17171e;--line:#282831;--line2:#353541;
+  --txt:#fff;--mut:#b9b9c4;--dim:#8a8a96;
+  --red:#e10600;--red2:#ff2b1f;--yel:#ffd400;--yel2:#ffb300;--org:#ff6b00;
+  --wa:#25d366;--r:20px;
+  --shadow:0 18px 44px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(560px 340px at 108% -60px,rgba(225,6,0,.28),transparent 62%),
+    radial-gradient(520px 320px at -18% 120px,rgba(255,212,0,.13),transparent 60%),
+    var(--bg);
+  color:var(--txt);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  line-height:1.5;padding:0 16px 118px;
+  font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:430px;margin:0 auto}
+::selection{background:var(--yel);color:#111}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px;border-radius:8px}
+
+/* ---------- topo / marca ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;margin:0 -16px;padding:12px 16px;
+  display:flex;align-items:center;gap:11px;
+  background:rgba(8,8,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.logo{
+  width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--yel) 55%,var(--yel2));
+  color:#141414;font-weight:900;font-size:.82rem;letter-spacing:-.02em;line-height:1;
+  box-shadow:0 8px 22px rgba(255,212,0,.28);
+}
+.logo small{display:block;font-size:.52rem;font-weight:800;letter-spacing:.14em}
+.marca{flex:1;min-width:0;line-height:1.15}
+.marca b{font-size:1.02rem;letter-spacing:.06em}
+.marca b i{font-style:normal;color:var(--yel)}
+.marca span{display:block;color:var(--dim);font-size:.8rem;font-weight:600}
+.badge2027{
+  background:var(--red);color:#fff;font-weight:900;font-size:.8rem;letter-spacing:.08em;
+  padding:6px 11px;border-radius:99px;box-shadow:0 8px 20px rgba(225,6,0,.4);
+}
+
+/* ---------- hero ---------- */
+.hero{padding:26px 2px 4px}
+.eyebrow{color:var(--yel);font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:2.28rem;line-height:1.08;letter-spacing:-.025em;font-weight:900;margin:10px 0 12px}
+h1 .ano{color:var(--yel);box-shadow:inset 0 -.32em 0 rgba(225,6,0,.85)}
+.sub{color:var(--mut);font-size:1.02rem;line-height:1.55}
+.sub b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--mut);
+  border:1px solid var(--line2);background:rgba(255,255,255,.03);padding:6px 11px;border-radius:99px;
+}
+.chip svg{width:13px;height:13px;stroke:var(--yel);flex:0 0 13px}
+
+/* ---------- alerta prazo ---------- */
+.alerta{
+  display:flex;gap:12px;margin:18px 0 16px;padding:15px 16px;border-radius:var(--r);
+  background:linear-gradient(120deg,rgba(225,6,0,.22),rgba(225,6,0,.07) 60%,rgba(255,212,0,.08));
+  border:1px solid rgba(255,43,31,.55);box-shadow:var(--shadow);
+}
+.alerta .ic{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;
+  background:var(--red);box-shadow:0 8px 20px rgba(225,6,0,.45);
+}
+.alerta .ic svg{width:20px;height:20px;stroke:#fff}
+.alerta p{font-size:.94rem;line-height:1.45;color:#f3e9e9}
+.alerta b{color:var(--yel)}
+.alerta .quando{display:block;font-weight:900;color:#fff;font-size:1rem;margin-bottom:2px}
+
+/* ---------- cartão do formulário ---------- */
+.card{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:24px;padding:6px 18px 20px;
+  box-shadow:var(--shadow);
+}
+.step{padding:18px 0 4px;border-bottom:1px dashed rgba(255,255,255,.08)}
+.step:last-of-type{border-bottom:0}
+.step-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:13px}
+.num{
+  width:27px;height:27px;flex:0 0 27px;border-radius:9px;display:grid;place-items:center;
+  background:var(--yel);color:#141414;font-weight:900;font-size:.86rem;margin-top:1px;
+}
+.step-head label,.step-head .lbl{font-weight:800;font-size:1.04rem;line-height:1.3;display:block}
+.step-head .hint{color:var(--dim);font-size:.84rem;line-height:1.4;margin-top:2px}
+
+.field{position:relative}
+.field input[type=text],.field input[type=number],.field select{
+  width:100%;padding:15px 15px;border-radius:15px;border:1px solid var(--line2);
+  background:#0b0b0f;color:var(--txt);font-size:1.02rem;font-weight:600;appearance:none;
+}
+.field input::placeholder{color:#5f5f6b;font-weight:500}
+.field input:focus,.field select:focus{border-color:var(--yel);outline:none;box-shadow:0 0 0 3px rgba(255,212,0,.18)}
+.field .sicon{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;stroke:var(--dim);pointer-events:none}
+
+/* profissão: busca + lista */
+.prof-meta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.tagmini{font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--mut)}
+.tagmini.sim{color:#141414;background:var(--yel);border-color:var(--yel)}
+.tagmini.nao{color:#ffb3ae;border-color:rgba(255,43,31,.6);background:rgba(225,6,0,.12)}
+.lista-prof{
+  position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;display:none;
+  max-height:272px;overflow:auto;border-radius:16px;border:1px solid var(--line2);
+  background:#101016;box-shadow:0 24px 50px rgba(0,0,0,.7);padding:6px;
+}
+.lista-prof.open{display:block}
+.lista-prof button{
+  display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+  background:none;border:0;color:var(--txt);padding:12px 12px;border-radius:11px;cursor:pointer;
+  font-size:.97rem;font-weight:600;
+}
+.lista-prof button:active,.lista-prof button.sel{background:rgba(255,212,0,.13)}
+.lista-prof button small{color:var(--dim);font-size:.72rem;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.lista-prof .vazio{padding:14px;color:var(--mut);font-size:.92rem}
+
+/* faturamento */
+.fat-box{
+  display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:16px;
+  background:#0b0b0f;padding:8px 16px;
+}
+.fat-box:focus-within{border-color:var(--yel);box-shadow:0 0 0 3px rgba(255,212,0,.18)}
+.fat-box .rs{color:var(--yel);font-weight:900;font-size:1.25rem}
+.fat-box input{
+  flex:1;min-width:0;background:none;border:0;color:#fff;font-size:2rem;font-weight:900;
+  letter-spacing:-.02em;padding:6px 0;appearance:textfield;-moz-appearance:textfield;
+}
+.fat-box input::-webkit-outer-spin-button,.fat-box input::-webkit-inner-spin-button{-webkit-appearance:none}
+.fat-box input:focus{outline:none}
+.fat-box .mes{color:var(--dim);font-weight:700;font-size:.88rem;white-space:nowrap}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;cursor:pointer;margin-top:6px;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:8px;border-radius:99px;
+  background:linear-gradient(90deg,var(--red) 0%,var(--org) var(--fill,10%),#26262f var(--fill,10%));
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;
+  background:var(--yel);border:4px solid #141414;
+  box-shadow:0 0 0 2px var(--yel),0 10px 22px rgba(0,0,0,.6);
+}
+input[type=range]::-moz-range-track{height:8px;border-radius:99px;background:#26262f}
+input[type=range]::-moz-range-progress{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--org))}
+input[type=range]::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;background:var(--yel);border:4px solid #141414;
+  box-shadow:0 0 0 2px var(--yel),0 10px 22px rgba(0,0,0,.6);
+}
+.escala{display:flex;justify-content:space-between;color:var(--dim);font-size:.76rem;font-weight:700;margin-top:-2px}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 4px}
+.atalhos button{
+  border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mut);
+  font-weight:800;font-size:.86rem;padding:8px 13px;border-radius:99px;cursor:pointer;
+}
+.atalhos button.on{background:var(--yel);border-color:var(--yel);color:#141414}
+.teto-hint{
+  margin:12px 0 14px;padding:11px 13px;border-radius:13px;font-size:.9rem;line-height:1.45;
+  background:rgba(255,212,0,.08);border:1px solid rgba(255,212,0,.35);color:#f5ecc8;
+}
+.teto-hint b{color:var(--yel)}
+.erro{display:none;margin:10px 0 14px;color:#ffb3ae;font-size:.9rem;font-weight:700}
+.erro.show{display:block}
+
+/* cidade / UF */
+.cidade-grid{display:grid;grid-template-columns:1fr 96px;gap:10px;margin-bottom:16px}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23ffd400' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+
+/* segmentado */
+.seg{display:grid;gap:9px;margin-bottom:16px}
+.seg.c3{grid-template-columns:repeat(3,1fr)}
+.seg.c2{grid-template-columns:repeat(2,1fr)}
+.seg button{
+  padding:13px 7px;border-radius:15px;border:1px solid var(--line2);background:#0b0b0f;
+  color:var(--mut);cursor:pointer;text-align:center;line-height:1.25;
+  transition:background .15s,color .15s,border-color .15s,transform .1s;
+}
+.seg button:active{transform:scale(.97)}
+.seg button b{display:block;font-size:.96rem;font-weight:800}
+.seg button small{display:block;font-size:.72rem;font-weight:600;opacity:.75;margin-top:3px;line-height:1.3}
+.seg button.on{background:linear-gradient(140deg,var(--yel),var(--yel2));color:#141414;border-color:var(--yel);box-shadow:0 10px 24px rgba(255,212,0,.22)}
+
+/* CTA fixo */
+.cta-bar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+  width:min(398px,calc(100% - 32px));z-index:50;transition:opacity .25s,transform .25s;
+}
+.cta-bar.hide{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(14px)}
+.cta{
+  width:100%;padding:17px 18px;border:0;border-radius:18px;cursor:pointer;
+  background:linear-gradient(120deg,var(--red2),var(--red) 55%,#b00500);
+  color:#fff;font-size:1.13rem;font-weight:900;letter-spacing:-.01em;
+  box-shadow:0 18px 38px rgba(225,6,0,.45),inset 0 1px 0 rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.cta:active{transform:scale(.985)}
+.cta svg{width:20px;height:20px;stroke:#fff}
+.cta-sub{text-align:center;color:var(--mut);font-size:.78rem;font-weight:700;margin:8px auto 0;width:fit-content;max-width:100%;padding:3px 12px;border-radius:99px;background:rgba(8,8,10,.88);border:1px solid rgba(255,255,255,.09);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- resultado ---------- */
+.res{margin-top:26px;scroll-margin-top:76px}
+.res.flash .best{box-shadow:0 0 0 3px #fff,0 24px 50px rgba(255,212,0,.35)}
+.res-head{padding:0 2px}
+.res-head .eyebrow{color:var(--red2)}
+.res-head h2{font-size:1.62rem;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin:7px 0 5px}
+.res-head p{color:var(--mut);font-size:.95rem}
+.res-head p b{color:#fff}
+
+.best{
+  position:relative;overflow:hidden;margin:16px 0 14px;padding:22px 20px 20px;border-radius:26px;
+  background:linear-gradient(135deg,#ffe45c,var(--yel) 45%,var(--yel2));
+  color:#141414;box-shadow:0 24px 50px rgba(255,212,0,.22);
+  transition:box-shadow .3s;
+}
+.best::after{
+  content:"";position:absolute;right:-56px;top:-56px;width:190px;height:190px;border-radius:50%;
+  border:26px solid rgba(20,20,20,.09);pointer-events:none;
+}
+.best .selo{
+  display:inline-flex;align-items:center;gap:7px;background:#141414;color:var(--yel);
+  font-size:.74rem;font-weight:900;letter-spacing:.13em;padding:6px 12px;border-radius:99px;text-transform:uppercase;
+}
+.best .selo svg{width:13px;height:13px;stroke:var(--yel)}
+.best .nome{font-size:1.5rem;font-weight:900;letter-spacing:-.02em;margin:13px 0 2px;line-height:1.15}
+.best .valor{font-size:3.05rem;font-weight:900;letter-spacing:-.035em;line-height:1.05}
+.best .valor small{font-size:1.05rem;font-weight:800;letter-spacing:0;opacity:.65}
+.best .det{font-size:.92rem;font-weight:600;line-height:1.45;opacity:.82;max-width:92%}
+.eco{
+  margin-top:17px;background:#141414;color:#fff;border-radius:17px;padding:15px 16px;position:relative;z-index:1;
+}
+.eco .rot{font-size:.76rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+.eco .num-eco{font-size:2rem;font-weight:900;letter-spacing:-.03em;color:var(--yel);line-height:1.15}
+.eco .num-eco small{font-size:.95rem;color:#fff;letter-spacing:0}
+.eco p{color:var(--mut);font-size:.88rem;line-height:1.45;margin-top:3px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.linha{
+  position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:20px;padding:16px 15px 15px;overflow:hidden;
+}
+.linha::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cor,#fff)}
+.linha.wide{grid-column:1/-1}
+.linha.is-best{border-color:rgba(255,212,0,.75);background:linear-gradient(180deg,rgba(255,212,0,.13),rgba(255,212,0,.04))}
+.linha .nome{font-weight:800;font-size:.94rem;letter-spacing:-.01em;line-height:1.28;padding-right:2px;overflow-wrap:anywhere}
+.linha .tag{
+  display:inline-block;background:var(--yel);color:#141414;font-size:.64rem;font-weight:900;
+  letter-spacing:.09em;border-radius:99px;padding:3px 8px;margin-top:7px;text-transform:uppercase;
+}
+.linha .tag.cpf{background:rgba(225,6,0,.16);color:#ff8f88;border:1px solid rgba(255,43,31,.5)}
+.linha .valor{font-size:1.52rem;font-weight:900;letter-spacing:-.03em;margin-top:9px;white-space:nowrap}
+.linha .valor small{font-size:.8rem;color:var(--dim);font-weight:700;letter-spacing:0}
+.linha .pct{color:var(--dim);font-size:.78rem;font-weight:700;margin-top:1px}
+.barra{height:7px;border-radius:99px;background:#26262f;margin:11px 0 10px;overflow:hidden}
+.barra i{display:block;height:100%;border-radius:99px;background:var(--cor,#fff);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.linha .det{color:var(--mut);font-size:.83rem;line-height:1.45}
+
+.nao-cabe{
+  margin-top:11px;border:1px dashed var(--line2);border-radius:18px;padding:14px 16px;color:var(--mut);
+}
+.nao-cabe b{color:#fff;font-size:.9rem}
+.nao-cabe ul{list-style:none;margin-top:7px}
+.nao-cabe li{font-size:.88rem;line-height:1.5;padding-left:20px;position:relative}
+.nao-cabe li::before{content:"×";position:absolute;left:2px;color:var(--red2);font-weight:900}
+
+.prazo-res{
+  margin-top:11px;padding:14px 16px;border-radius:18px;font-size:.92rem;line-height:1.5;
+  background:rgba(225,6,0,.1);border:1px solid rgba(255,43,31,.45);color:#f3e2e2;
+}
+.prazo-res b{color:var(--yel)}
+
+/* dicas */
+.dicas{margin-top:26px}
+.dicas h3,.bloco-tit{font-size:1.28rem;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.dicas .sub2{color:var(--mut);font-size:.92rem;margin:5px 0 14px}
+.dica{
+  display:flex;gap:13px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:11px;
+}
+.dica .ic{
+  width:36px;height:36px;flex:0 0 36px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(255,212,0,.13);border:1px solid rgba(255,212,0,.4);
+}
+.dica .ic svg{width:18px;height:18px;stroke:var(--yel)}
+.dica b{display:block;font-size:1rem;line-height:1.3}
+.dica p{color:var(--mut);font-size:.9rem;line-height:1.52;margin-top:3px}
+
+/* ações */
+.acoes{margin-top:20px}
+.whats{
+  display:flex;align-items:center;justify-content:center;gap:11px;width:100%;padding:17px;
+  border-radius:18px;background:linear-gradient(120deg,#2ee06f,var(--wa) 55%,#1da851);
+  color:#052b14;font-weight:900;font-size:1.02rem;text-decoration:none;white-space:nowrap;
+  box-shadow:0 18px 38px rgba(37,211,102,.3),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.whats:active{transform:scale(.985)}
+.whats svg{width:23px;height:23px;fill:#052b14}
+.copiar{
+  width:100%;margin-top:10px;padding:15px;border-radius:16px;cursor:pointer;
+  background:transparent;border:1px solid var(--line2);color:#fff;font-weight:800;font-size:.98rem;
+}
+.copiar:active{background:rgba(255,255,255,.06)}
+.acoes .nota{color:var(--dim);font-size:.84rem;text-align:center;margin-top:11px;line-height:1.5}
+
+/* confiança + rodapé */
+.confianca{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:26px 0 6px}
+.confianca div{
+  border:1px solid var(--line);border-radius:16px;padding:13px 10px;text-align:center;
+  background:rgba(255,255,255,.02);color:var(--mut);font-size:.78rem;font-weight:700;line-height:1.4;
+}
+.confianca svg{width:19px;height:19px;stroke:var(--yel);display:block;margin:0 auto 7px}
+details.metodo{
+  margin-top:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:4px 17px;
+}
+details.metodo summary{cursor:pointer;font-weight:800;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.metodo summary::-webkit-details-marker{display:none}
+details.metodo summary::after{content:"+";color:var(--yel);font-size:1.3rem;font-weight:900}
+details.metodo[open] summary::after{content:"–"}
+details.metodo p{color:var(--mut);font-size:.89rem;line-height:1.58;padding-bottom:13px}
+footer{color:var(--dim);font-size:.84rem;line-height:1.62;margin:22px 0 8px}
+footer .aviso{
+  border:1px solid rgba(255,212,0,.4);background:rgba(255,212,0,.06);border-radius:16px;
+  padding:14px 16px;margin-bottom:18px;color:#e9e2c8;font-size:.9rem;
+}
+footer .aviso b{color:var(--yel)}
+footer h4{color:#fff;font-size:.92rem;margin-bottom:8px}
+footer p{margin-bottom:9px}
+footer a{color:var(--yel);text-decoration-color:rgba(255,212,0,.45);text-underline-offset:3px}
+footer .assinatura{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-weight:800;color:var(--mut)}
+footer .assinatura i{font-style:normal;color:var(--yel)}
+
+@media (max-width:360px){
+  h1{font-size:2rem}
+  .best .valor{font-size:2.6rem}
+  .linha .valor{font-size:1.34rem}
+  .seg button b{font-size:.88rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* ---------- oferta kit / assinatura ---------- */
+.oferta{margin-top:18px;padding:20px;border-radius:22px;border:1px solid rgba(255,212,0,.55);background:linear-gradient(160deg,rgba(255,212,0,.14),rgba(225,6,0,.10) 70%);box-shadow:var(--shadow)}
+.oferta h3{font-size:1.25rem;line-height:1.2;letter-spacing:-.01em}
+.oferta p{color:var(--mut);font-size:.95rem;margin:8px 0 16px}
+.oferta p b{color:#fff}
+.oferta a{display:block;text-align:center;text-decoration:none;font-weight:900;border-radius:16px;padding:16px 14px;margin-top:10px}
+.oferta .kit{background:linear-gradient(120deg,var(--yel),var(--yel2));color:#141414;box-shadow:0 14px 30px rgba(255,212,0,.25)}
+.oferta .assinatura{background:#141414;color:#fff;border:1px solid var(--line2)}
+.oferta small{display:block;font-weight:700;opacity:.75;margin-top:3px;font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="logo" aria-hidden="true"><span>R$<small>1800</small></span></div>
+  <div class="marca"><b>IMPOSTO <i>1800</i></b><span>@imposto1800</span></div>
+  <div class="badge2027">2027</div>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Calculadora gratuita · sem cadastro</p>
+  <h1>Quanto você vai pagar de imposto em <span class="ano">2027</span>?</h1>
+  <p class="sub">Pra quem trabalha por conta e ganha perto de <b>R$ 1.800/mês</b>: diarista, motoboy, barbeiro, manicure, autônomo. Responde 5 coisas e vê, lado a lado, o tamanho da conta em cada caminho — <b>tudo dentro da lei</b>.</p>
+  <div class="chips">
+    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Resultado na hora</span>
+    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Fontes oficiais</span>
+    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Sem e-mail, sem direct</span>
+  </div>
+</section>
+
+<div class="alerta" role="note">
+  <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+  <p><span class="quando" id="prazo-titulo">Prazo do Simples: até domingo, 20/12/2026</span>
+  Quem optou pelo Simples Nacional 2027 ou pelo Simples Híbrido só pode <b>cancelar até essa data</b>. Depois, trava o 1º semestre inteiro.</p>
+</div>
+
+<main class="card" aria-label="Seus dados para a simulação">
+
+  <section class="step">
+    <div class="step-head"><span class="num">1</span>
+      <div><label for="prof-busca">O que você faz?</label>
+      <p class="hint">São 42 profissões. Digita pra buscar a sua.</p></div>
+    </div>
+    <div class="field">
+      <input type="text" id="prof-busca" autocomplete="off" role="combobox" aria-expanded="false"
+             aria-controls="lista-prof" aria-label="Buscar sua profissão" placeholder="Ex.: diarista, barbeiro, dentista…">
+      <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <div class="lista-prof" id="lista-prof" role="listbox" aria-label="Profissões"></div>
+    </div>
+    <div class="prof-meta" id="prof-meta"></div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">2</span>
+      <div><label for="fat">Quanto entra por mês, em média?</label>
+      <p class="hint">O total que cai pra você, antes de qualquer imposto. Arrasta ou digita.</p></div>
+    </div>
+    <div class="fat-box">
+      <span class="rs">R$</span>
+      <input type="number" id="fat" value="1800" min="0" max="200000" step="50" inputmode="numeric" aria-label="Faturamento mensal em reais">
+      <span class="mes">/mês</span>
+    </div>
+    <input type="range" id="fat-slider" min="500" max="15000" step="50" value="1800" aria-label="Ajustar faturamento mensal">
+    <div class="escala"><span>R$ 500</span><span>R$ 15.000+</span></div>
+    <div class="atalhos" id="atalhos" aria-label="Valores rápidos"></div>
+    <p class="teto-hint" id="teto-hint"></p>
+    <p class="erro" id="fat-erro" role="alert">Coloca quanto entra por mês, entre R$ 1 e R$ 200.000.</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">3</span>
+      <div><label for="cidade">Sua cidade / UF</label>
+      <p class="hint">ISS e regras locais mudam por cidade — entra no seu resumo.</p></div>
+    </div>
+    <div class="cidade-grid">
+      <div class="field"><input type="text" id="cidade" placeholder="Ex.: Anápolis" autocomplete="address-level2" aria-label="Sua cidade"></div>
+      <div class="field"><select id="uf" aria-label="Seu estado (UF)"></select></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">4</span>
+      <div><span class="lbl" id="lbl-cliente">Quem paga você?</span>
+      <p class="hint">Empresa que toma crédito muda a conta do Simples.</p></div>
+    </div>
+    <div class="seg c3" id="cliente" role="group" aria-labelledby="lbl-cliente">
+      <button type="button" data-v="pf" class="on" aria-pressed="true"><b>Pessoa física</b><small>clientes comuns</small></button>
+      <button type="button" data-v="pj" aria-pressed="false"><b>Empresa</b><small>com CNPJ</small></button>
+      <button type="button" data-v="mix" aria-pressed="false"><b>Os dois</b><small>misturado</small></button>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="num">5</span>
+      <div><span class="lbl" id="lbl-func">Tem funcionário registrado?</span>
+      <p class="hint">Encargos de 1 funcionário entram na conta.</p></div>
+    </div>
+    <div class="seg c2" id="func" role="group" aria-labelledby="lbl-func">
+      <button type="button" data-v="nao" class="on" aria-pressed="true"><b>Não</b><small>só eu</small></button>
+      <button type="button" data-v="sim" aria-pressed="false"><b>Sim, 1</b><small>carteira assinada</small></button>
+    </div>
+  </section>
+
+</main>
+
+<section class="res" id="res" aria-label="Resultado da simulação">
+  <div class="res-head">
+    <p class="eyebrow">Seu resultado</p>
+    <h2>Sua conta por mês em 2027</h2>
+    <p id="res-resumo" aria-live="polite"></p>
+  </div>
+  <div id="res-corpo"></div>
+
+  <div class="dicas">
+    <h3>Dicas práticas pro seu perfil</h3>
+    <p class="sub2">O que fazer com esse número — sem atalho ilegal.</p>
+    <div id="dicas-corpo"></div>
+  </div>
+
+  <div class="acoes">
+    <a class="whats" id="whats" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+      Enviar meu resultado no WhatsApp
+    </a>
+    <button type="button" class="copiar" id="copiar">Copiar resultado</button>
+    <p class="nota">Sem cadastro e sem e-mail. O botão só abre o WhatsApp com o texto pronto — você escolhe pra quem manda. A conta é feita no seu celular; usamos Google Analytics só pra medir visitas e cliques.</p>
+    <div class="oferta">
+      <h3>Quer pagar menos em 2027, dentro da lei?</h3>
+      <p>O <b>Kit Imposto 2027</b> traz o ebook completo com 18 aulas práticas pra você se organizar antes da conta chegar. Pagamento único no Pix, sem parcelado escondido.</p>
+      <a class="kit" href="https://pay.kiwify.com.br/1dUFNkK?split=1&amp;region=br" target="_blank" rel="noopener" data-produto="kit" data-valor="27.90">Quero o Kit — R$ 27,90<small>pagamento único · ebook completo</small></a>
+      <a class="assinatura" href="https://pay.kiwify.com.br/987JoKN?split=1&amp;region=br" target="_blank" rel="noopener" data-produto="assinatura" data-valor="29.90">Assinatura mensal — R$ 29,90/mês<small>acompanhamento contínuo · cancele quando quiser</small></a>
+    </div>
+
+  </div>
+</section>
+
+<div class="confianca">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Conta feita no seu celular</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Regras de fontes oficiais</div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sem cadastro, sem guardar dados</div>
+</div>
+
+<details class="metodo">
+  <summary>Como a conta é feita</summary>
+  <p><b>PF (no CPF):</b> INSS de 20% sobre o faturamento (até o teto do INSS) + IR pela Lei 15.270/2025 (zero até R$ 5.000/mês) + CBS de 2027 sobre o que você fatura, já com a redução da sua profissão quando existe.</p>
+  <p><b>Nanoempreendedor:</b> isento de CBS/IBS até metade do teto do MEI. A conta inclui INSS estimado de R$ 166/mês (contribuinte individual, ~11% do salário mínimo) pra você não ficar sem aposentadoria — não é “imposto zero” disfarçado.</p>
+  <p><b>MEI:</b> DAS fixo estimado de R$ 86/mês (serviço, 2027), sem CBS/IBS direto na venda, um funcionário no máximo.</p>
+  <p><b>Simples puro:</b> alíquota do anexo da sua profissão (I, III, IV ou V) sobre o faturamento + contador estimado de R$ 175–250/mês. CBS/IBS dentro do DAS, crédito parcial pro cliente empresa.</p>
+  <p><b>Simples híbrido:</b> DAS sem a parte de CBS/IBS + CBS pelo regime regular, com crédito sobre compras formais estimadas em 20% do faturamento. Passa crédito cheio pra empresa cliente.</p>
+  <p>ISS/ICMS variam por cidade/estado e não estão detalhados aqui. Teto do MEI usado: R$ 81 mil/ano (o atual); a ampliação pra R$ 110 mil em 2027 ainda precisa da norma final — quando sair, a conta muda.</p>
+</details>
+
+<footer>
+  <div class="aviso"><b>Aviso:</b> isto é uma <b>simulação educacional</b>, com estimativas simplificadas. Não substitui um contador. Enquadramento de verdade depende de CNAE, cidade, folha e das regras finais de 2027. Antes de abrir, fechar ou trocar de regime, confirme com um contador com CRC.</div>
+  <h4>Regras usadas — fontes oficiais, conferidas em 19/12/2026</h4>
+  <p>• CBS padrão de <b>10,4%</b> em 2027–2028 no lugar de PIS/Cofins; IBS de 0,1% nesses anos — Receita Federal, cartilha da CBS: <a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/cartilha-da-receita-federal-tira-duvidas-sobre-a-cbs-e-desmonta-boatos-sobre-a-reforma-tributaria" target="_blank" rel="noopener">gov.br/fazenda</a></p>
+  <p>• Redução de 60% (saúde, educação), 40% (bares/restaurantes/hotelaria) e 30% (profissões intelectuais regulamentadas) sobre CBS/IBS — LC 214/2025.</p>
+  <p>• MEI mantém DAS fixo, sem CBS/IBS direto na venda; teto atual R$ 81 mil/ano (ampliação para R$ 110 mil em 2027 ainda a confirmar na norma final) — Receita Federal, Reforma de Fato: <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/reforma-de-fato" target="_blank" rel="noopener">gov.br/receitafederal</a></p>
+  <p>• Nanoempreendedor: até metade do teto do MEI, isento de CBS/IBS; IR e INSS continuam valendo.</p>
+  <p>• Simples puro (CBS/IBS dentro do DAS, crédito parcial pro cliente empresa) vs. híbrido (CBS/IBS fora do DAS, crédito cheio); cancelamento da opção até 20/12/2026 — <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/prazo-para-cancelamento-das-opcoes-pelo-simples-nacional-e-pelo-regime-regular-do-ibs-e-da-cbs-termina-em-20-de-dezembro" target="_blank" rel="noopener">Receita Federal</a></p>
+  <p>• Cashback da CBS pra família no CadÚnico (até 1/2 salário mínimo por pessoa): 100% em gás, luz, água/esgoto e telecom, 20% nas demais compras — precisa de CPF na nota. Primeira devolução em abr/2027.</p>
+  <p>• IR isento até R$ 5.000/mês desde 01/01/2026, redução parcial até R$ 7.350 — Lei 15.270/2025.</p>
+  <p class="assinatura">IMPOSTO <i>1800</i> · @imposto1800<br><span style="font-weight:600;font-size:.82rem">Conta clara pra quem ganha pouco. Dentro da lei.</span></p>
+</footer>
+
+</div>
+
+<div class="cta-bar" id="cta-bar">
+  <button type="button" class="cta" id="calc">Ver minha conta de 2027
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+  </button>
+  <p class="cta-sub" id="cta-sub"></p>
+</div>
+
+<script>
+// mei: pode ser MEI | red: redução CBS/IBS (0, .3, .4, .6) | anexo: Simples I/III/IV/V
+var PROFS = [
+ {n:"Diarista / faxineira", mei:false, red:0, anexo:"III"},
+ {n:"Motoboy / entregador", mei:true, red:0, anexo:"III"},
+ {n:"Barbeiro / cabeleireiro(a)", mei:true, red:0, anexo:"III"},
+ {n:"Manicure / pedicure", mei:true, red:0, anexo:"III"},
+ {n:"Tatuador(a)", mei:true, red:0, anexo:"III"},
+ {n:"Fotógrafo(a) / filmmaker", mei:true, red:0, anexo:"III"},
+ {n:"Eletricista / encanador / pedreiro", mei:true, red:0, anexo:"III"},
+ {n:"Mecânico / conserto em geral", mei:true, red:0, anexo:"III"},
+ {n:"Vendedor(a) / lojista / e-commerce", mei:true, red:0, anexo:"I"},
+ {n:"Motorista de app", mei:true, red:0, anexo:"III"},
+ {n:"Personal trainer / academia", mei:false, red:0, anexo:"V"},
+ {n:"Dentista", mei:false, red:.3, anexo:"V"},
+ {n:"Médico(a) / clínica", mei:false, red:.6, anexo:"V"},
+ {n:"Psicólogo(a)", mei:false, red:.3, anexo:"V"},
+ {n:"Advogado(a)", mei:false, red:.3, anexo:"IV"},
+ {n:"Engenheiro(a) / arquiteto(a)", mei:false, red:.3, anexo:"V"},
+ {n:"Professor(a) / curso / escola", mei:false, red:.6, anexo:"III"},
+ {n:"Bar / restaurante / lanchonete", mei:true, red:.4, anexo:"I"},
+ {n:"Cuidador(a) de idosos / crianças", mei:false, red:0, anexo:"III"},
+ {n:"Porteiro / vigia / zelador", mei:true, red:0, anexo:"III"},
+ {n:"Jardineiro(a) / piscineiro", mei:true, red:0, anexo:"III"},
+ {n:"Costureira / alfaiate", mei:true, red:0, anexo:"III"},
+ {n:"Artesão(ã) / brechó / revenda", mei:true, red:0, anexo:"I"},
+ {n:"Confeiteira / marmita / salgados", mei:true, red:0, anexo:"I"},
+ {n:"Chaveiro / sapateiro / conserto de celular", mei:true, red:0, anexo:"III"},
+ {n:"Pintor / gesseiro / marceneiro", mei:true, red:0, anexo:"III"},
+ {n:"Serralheiro / vidraceiro / instalador", mei:true, red:0, anexo:"III"},
+ {n:"Lavador(a) de carros / estética automotiva", mei:true, red:0, anexo:"III"},
+ {n:"Esteticista / depiladora / designer de sobrancelha", mei:true, red:0, anexo:"III"},
+ {n:"Maquiador(a)", mei:true, red:0, anexo:"III"},
+ {n:"Instrutor(a) de música / dança / idiomas", mei:false, red:.6, anexo:"III"},
+ {n:"Fisioterapeuta / fonoaudiólogo(a) / nutricionista", mei:false, red:.6, anexo:"V"},
+ {n:"Enfermeiro(a) / técnico(a) de enfermagem", mei:false, red:.6, anexo:"V"},
+ {n:"Veterinário(a) / pet shop / banho e tosa", mei:true, red:0, anexo:"III"},
+ {n:"Contador(a)", mei:false, red:.3, anexo:"III"},
+ {n:"Administrador(a) / economista / consultor(a)", mei:false, red:.3, anexo:"V"},
+ {n:"Programador(a) / designer / social media", mei:false, red:0, anexo:"V"},
+ {n:"Corretor(a) de imóveis / seguros", mei:false, red:0, anexo:"V"},
+ {n:"Representante comercial", mei:false, red:0, anexo:"V"},
+ {n:"Caminhoneiro / frete / mudança", mei:true, red:0, anexo:"III"},
+ {n:"Taxista / transporte escolar", mei:true, red:0, anexo:"III"},
+ {n:"Outro serviço", mei:false, red:0, anexo:"III"}
+];
+var CBS = 0.104;              // CBS padrão 2027
+var DAS_MEI = 86;             // estimativa DAS MEI serviço 2027
+var TETO_MEI_MES = 81000/12;  // R$ 6.750/mês (teto atual; ampliação a confirmar)
+var TETO_NANO_MES = TETO_MEI_MES/2;
+var INSS_TETO = 1631;         // ~20% do teto do INSS
+var CORES = {pf:"#ff2b1f", nano:"#ffd400", mei:"#ffb300", puro:"#f2f2f5", hibrido:"#ff6b00"};
+
+function aliqSimples(anexo, fatMes){
+  var ano = fatMes*12;
+  if(anexo==="I")  return ano<=180000 ? .04  : ano<=360000 ? .06  : .085;
+  if(anexo==="IV") return ano<=180000 ? .045 : ano<=360000 ? .07  : .095;
+  if(anexo==="V")  return ano<=180000 ? .155 : ano<=360000 ? .165 : .175;
+  return ano<=180000 ? .06 : ano<=360000 ? .085 : .11; // III
+}
+function irPF(fat){
+  // Lei 15.270/2025: isento até 5 mil, redução parcial até 7.350 (aproximação)
+  if(fat<=5000) return 0;
+  var base = fat-5000;
+  var aliq = fat<=7350 ? .075 : fat<=10000 ? .15 : .225;
+  return base*aliq;
+}
+function calcular(prof, fat, cliente, temFunc){
+  var cbsAliq = CBS*(1-prof.red);
+  var funcExtra = temFunc ? 420 : 0; // FGTS+INSS patronal aprox. sobre 1 salário mínimo (Simples/MEI)
+  var out = [];
+
+  // PF no CPF (autônomo): INSS 20% + IR + exposição CBS via CNPJ técnico
+  var inss = Math.min(fat*.20, INSS_TETO);
+  out.push({id:"pf", nome:"Pessoa física (no CPF)", ok:true,
+    valor: inss + irPF(fat) + fat*cbsAliq + (temFunc?funcExtra*1.6:0),
+    det:"INSS 20% + IR + CBS de "+(cbsAliq*100).toFixed(2).replace(".",",")+"% sobre o que você fatura"});
+
+  // Nanoempreendedor
+  var nanoOk = fat<=TETO_NANO_MES;
+  out.push({id:"nano", nome:"Nanoempreendedor", ok:nanoOk,
+    valor: 166 + (temFunc?funcExtra:0),
+    det: nanoOk ? "Isento de CBS/IBS. Conta com INSS de contribuinte individual (~11% do mínimo) pra não ficar sem aposentadoria"
+                : "Passou do teto: até ~R$ "+Math.round(TETO_NANO_MES).toLocaleString("pt-BR")+"/mês"});
+
+  // MEI
+  var meiOk = prof.mei && fat<=TETO_MEI_MES;
+  out.push({id:"mei", nome:"MEI", ok:meiOk,
+    valor: DAS_MEI + (temFunc?funcExtra:0),
+    det: !prof.mei ? "Sua profissão não está na lista do MEI"
+       : fat>TETO_MEI_MES ? "Passou do teto do MEI (~R$ "+Math.round(TETO_MEI_MES).toLocaleString("pt-BR")+"/mês)"
+       : "DAS fixo, sem CBS/IBS direto na venda. Um funcionário no máximo"});
+
+  // Simples puro
+  var aliq = aliqSimples(prof.anexo, fat);
+  var contador = fat>8000 ? 250 : 175;
+  out.push({id:"puro", nome:"Simples Nacional (puro)", ok:true,
+    valor: fat*aliq + contador + (temFunc?funcExtra:0),
+    det:"Anexo "+prof.anexo+", ~"+(aliq*100).toFixed(1).replace(".",",")+"% do faturamento + contador. CBS/IBS dentro do DAS"});
+
+  // Simples híbrido: DAS sem CBS/IBS (aprox. -2,5 p.p.) + CBS regular com crédito de compras (20% do fat.)
+  var cbsLiquida = fat*cbsAliq*(1-.20);
+  out.push({id:"hibrido", nome:"Simples Híbrido", ok:true,
+    valor: fat*Math.max(aliq-.025,.01) + cbsLiquida + contador + (temFunc?funcExtra:0),
+    det: cliente==="pf" ? "CBS/IBS fora do DAS, crédito cheio. Pra cliente pessoa física, quase nunca compensa"
+                        : "CBS/IBS fora do DAS: você passa crédito cheio pra empresa cliente — é o que segura contrato B2B"});
+
+  var validos = out.filter(function(o){return o.ok});
+  var best = validos.reduce(function(a,b){return b.valor<a.valor?b:a});
+  var pf = out[0];
+  return {linhas:out, melhor:best, economiaAno:(pf.valor-best.valor)*12};
+}
+
+function fmt(v){return "R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmt0(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")}
+
+// Dicas práticas: 2-3 por perfil, conforme o caminho mais barato
+function dicas(r, prof, fat, cliente){
+  var lista = [];
+  var pix = {t:"Separa o Pix do trabalho",
+    d:"Uma conta ou chave Pix só pro serviço, outra pra casa. O extrato vira seu comprovante de renda, organiza o teto do mês e evita misturar dinheiro de cliente com dinheiro pessoal."};
+  var cpfNota = {t:"CPF na nota nas suas compras",
+    d:"Se sua família está no CadÚnico (até 1/2 salário mínimo por pessoa), o CPF na nota é o que libera o cashback da CBS em 2027: 100% de volta em luz, água/esgoto, gás e telecom, 20% no resto. Sem CPF na nota, sem devolução."};
+  var comprovante = {t:"Guarda comprovante de tudo",
+    d:"Nota de compra de material, recibo de aluguel, extrato do Pix do trabalho. Em 2027, crédito e defesa numa fiscalização dependem de documento — quem compra sem nota perde dinheiro duas vezes."};
+
+  if(r.melhor.id==="nano"){
+    lista.push({t:"Não estoura o teto do nano",
+      d:"A média precisa ficar até ~"+fmt0(TETO_NANO_MES)+"/mês (metade do teto atual do MEI). Mês forte compensa mês fraco: acompanha a média do ano, não só o mês. Passou de forma seguida, o próximo passo é MEI ou Simples."});
+    // INSS de R$ 166 já está explicado no card do nano; aqui entram Pix + CPF na nota (cauda da lista)
+  } else if(r.melhor.id==="mei"){
+    lista.push({t:"Não estoura o teto do MEI",
+      d:"A média precisa ficar até ~"+fmt0(TETO_MEI_MES)+"/mês no teto atual. Estourar sem avisar desenquadra e cobra retroativo. Perto do teto, já conversa com um contador sobre migrar pro Simples."});
+    lista.push({t:"DAS em dia, todo mês",
+      d:"O DAS fixo de ~"+fmt0(DAS_MEI)+" é seu imposto e seu INSS juntos. Atraso acumula multa e pode travar benefício. Agenda o pagamento pro dia que o dinheiro entra."});
+  } else if(r.melhor.id==="puro"){
+    if(prof.anexo==="V"){
+      lista.push({t:"Pergunta do Fator R pro contador",
+        d:"Sua profissão cai no Anexo V (o mais caro). Com folha de pagamento (incluindo seu pró-labore) de 28% ou mais do faturamento, pode migrar pro Anexo III e cair de ~15,5% pra ~6%. É a maior economia legal desse perfil — confirma com contador."});
+    } else {
+      lista.push({t:"Separa o DAS toda semana",
+        d:"Guarda a porcentagem do Simples numa conta separada a cada recebimento. Quem espera o boleto do DAS pra juntar o dinheiro entra no parcelamento — e parcelamento cobra juros."});
+    }
+    lista.push({t:"Fica de olho no prazo do Simples",
+      d:"Opção e cancelamento do Simples 2027 têm janela curta (cancelamento até 20/12/2026 pro 1º semestre). Perdeu a janela, fica travado no regime até a próxima."});
+  } else if(r.melhor.id==="hibrido"){
+    lista.push({t:"Compra com nota, sempre",
+      d:"No híbrido, cada compra formal vira crédito de CBS. Material, aluguel, energia, serviço contratado: sem nota, você paga o imposto cheio sobre o que vendeu."});
+    lista.push({t:"Usa o crédito cheio como argumento",
+      d:"Empresa cliente recupera a CBS que você destaca. Deixa isso claro na proposta: seu preço com crédito pode sair mais barato pra ela que o concorrente no Simples puro."});
+  } else { // pf
+    lista.push({t:"INSS em dia no CPF",
+      d:"Ficar no CPF só compensa com o INSS pago: é ele que mantém aposentadoria e benefício. E acompanha o faturamento — cresceu, nano/MEI/Simples voltam a ganhar."});
+  }
+  if(cliente!=="pf" && r.melhor.id!=="hibrido"){
+    lista.push({t:"Cliente empresa pede nota",
+      d:"Empresa que toma crédito prefere fornecedor que destaca CBS/IBS. Se um cliente grande aparecer, refaz essa conta marcando “Empresa” — o híbrido pode virar o caminho."});
+  }
+  lista.push(pix);
+  lista.push(fat<=4000 ? cpfNota : comprovante);
+  return lista.slice(0,3);
+}
+
+if(typeof document!=="undefined"){
+  var $ = function(id){return document.getElementById(id)};
+  var estado = {prof:0, cliente:"pf", func:"nao"};
+  var textoAtual = "";
+
+  // ---- prazo dinâmico ----
+  (function(){
+    var hoje = new Date(); hoje.setHours(0,0,0,0);
+    var limite = new Date(2026,11,20);
+    var dias = Math.round((limite-hoje)/86400000);
+    var t = $("prazo-titulo");
+    if(dias===1) t.textContent = "Prazo do Simples: termina AMANHÃ, 20/12/2026";
+    else if(dias===0) t.textContent = "Prazo do Simples: termina HOJE, 20/12/2026";
+    else if(dias>1) t.textContent = "Prazo do Simples: faltam "+dias+" dias (até 20/12/2026)";
+    else t.textContent = "Prazo do Simples do 1º semestre de 2027: encerrado em 20/12/2026";
+  })();
+
+  // ---- UF ----
+  var UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
+  var selUF = $("uf");
+  selUF.innerHTML = "<option value=''>UF</option>" + UFS.map(function(u){return "<option value='"+u+"'>"+u+"</option>"}).join("");
+
+  // ---- profissão: busca ----
+  var busca = $("prof-busca"), lista = $("lista-prof");
+  function normalizar(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+  function renderLista(filtro){
+    var f = normalizar(filtro||"");
+    var itens = PROFS.map(function(p,i){return {p:p,i:i}})
+      .filter(function(x){return !f || normalizar(x.p.n).indexOf(f)>-1});
+    lista.innerHTML = itens.length
+      ? itens.map(function(x){
+          return "<button type='button' role='option' data-i='"+x.i+"' class='"+(x.i===estado.prof?"sel":"")+"'>"
+            +"<span>"+x.p.n+"</span><small>"+(x.p.mei?"MEI ✓":"SEM MEI")+"</small></button>";
+        }).join("")
+      : "<div class='vazio'>Nenhuma profissão com esse nome. Tenta “outro serviço”.</div>";
+  }
+  function abrirLista(){renderLista(busca.value===PROFS[estado.prof].n ? "" : busca.value);
+    lista.classList.add("open"); busca.setAttribute("aria-expanded","true")}
+  function fecharLista(){lista.classList.remove("open"); busca.setAttribute("aria-expanded","false");
+    busca.value = PROFS[estado.prof].n}
+  busca.value = PROFS[0].n;
+  busca.addEventListener("focus",function(){busca.select();abrirLista()});
+  busca.addEventListener("input",function(){renderLista(busca.value);lista.classList.add("open")});
+  busca.addEventListener("keydown",function(e){if(e.key==="Escape")fecharLista()});
+  lista.addEventListener("click",function(e){
+    var b = e.target.closest("button[data-i]"); if(!b) return;
+    estado.prof = +b.dataset.i; fecharLista(); atualizar();
+  });
+  document.addEventListener("click",function(e){
+    if(!e.target.closest(".field") && lista.classList.contains("open")) fecharLista();
+  });
+
+  // ---- faturamento: slider + input + atalhos ----
+  var fatInput = $("fat"), slider = $("fat-slider");
+  var ATALHOS = [1200,1800,2500,3500,5000,8000];
+  $("atalhos").innerHTML = ATALHOS.map(function(v){
+    return "<button type='button' data-v='"+v+"'>"+fmt0(v)+"</button>"}).join("");
+  $("atalhos").addEventListener("click",function(e){
+    var b=e.target.closest("button[data-v]"); if(!b) return;
+    fatInput.value = b.dataset.v; atualizar();
+  });
+  slider.addEventListener("input",function(){fatInput.value = slider.value; atualizar()});
+  fatInput.addEventListener("input",atualizar);
+
+  // ---- segmentados ----
+  function seg(id, chave){
+    var el = $(id);
+    el.addEventListener("click",function(e){
+      var b = e.target.closest("button[data-v]"); if(!b) return;
+      el.querySelectorAll("button").forEach(function(x){
+        x.classList.toggle("on",x===b); x.setAttribute("aria-pressed",x===b?"true":"false")});
+      estado[chave] = b.dataset.v; atualizar();
+    });
+  }
+  seg("cliente","cliente"); seg("func","func");
+  $("cidade").addEventListener("input",atualizar);
+  selUF.addEventListener("change",atualizar);
+
+  // ---- parâmetros de link (prof/fat/cliente/func/cidade/uf) ----
+  (function(){
+    var q = new URLSearchParams(location.search);
+    if(q.get("prof")){
+      var alvo = normalizar(q.get("prof"));
+      var idx = PROFS.findIndex(function(p){return normalizar(p.n).indexOf(alvo)>-1});
+      if(idx>-1){estado.prof=idx; busca.value=PROFS[idx].n}
+    }
+    if(q.get("fat")) fatInput.value = q.get("fat");
+    ["cliente","func"].forEach(function(chave){
+      var v = q.get(chave); if(!v) return;
+      var b = document.querySelector("#"+chave+" button[data-v='"+v+"']");
+      if(b) b.click();
+    });
+    if(q.get("cidade")) $("cidade").value = q.get("cidade");
+    if(q.get("uf")) selUF.value = q.get("uf").toUpperCase();
+  })();
+
+  var checkSvg = "<svg viewBox='0 0 24 24' fill='none' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12.5l5 5L20 6.5'/></svg>";
+
+  function atualizar(){
+    var prof = PROFS[estado.prof];
+    var fat = parseFloat(fatInput.value)||0;
+
+    // meta da profissão
+    $("prof-meta").innerHTML =
+      (prof.mei ? "<span class='tagmini sim'>Pode ser MEI</span>"
+                : "<span class='tagmini nao'>Fora da lista do MEI</span>")
+      + (prof.red ? "<span class='tagmini'>CBS com redução de "+Math.round(prof.red*100)+"%</span>"
+                  : "<span class='tagmini'>CBS cheia (10,4%)</span>")
+      + "<span class='tagmini'>Simples Anexo "+prof.anexo+"</span>";
+
+    // slider sincronizado
+    var sv = Math.min(Math.max(fat,500),15000);
+    slider.value = sv;
+    slider.style.setProperty("--fill", ((sv-500)/(15000-500)*100)+"%");
+    document.querySelectorAll("#atalhos button").forEach(function(b){
+      b.classList.toggle("on", +b.dataset.v===fat)});
+
+    // dica de teto
+    var th = $("teto-hint");
+    if(fat>0 && fat<=TETO_NANO_MES)
+      th.innerHTML = "Nesse valor você <b>cabe no nanoempreendedor</b> (até ~"+fmt0(TETO_NANO_MES)+"/mês): isento de CBS/IBS.";
+    else if(fat>0 && fat<=TETO_MEI_MES)
+      th.innerHTML = "Passou do nano (~"+fmt0(TETO_NANO_MES)+"/mês), mas ainda <b>cabe no teto do MEI</b> (~"+fmt0(TETO_MEI_MES)+"/mês)"+(prof.mei?".":" — só que sua profissão não está na lista do MEI.");
+    else if(fat>TETO_MEI_MES)
+      th.innerHTML = "Acima do teto do MEI (~"+fmt0(TETO_MEI_MES)+"/mês): a disputa fica entre <b>CPF, Simples puro e híbrido</b>.";
+    else th.innerHTML = "Digita quanto entra por mês pra ver em qual teto você cabe.";
+
+    var valido = fat>0 && fat<=200000;
+    $("fat-erro").classList.toggle("show", !valido && fatInput.value!=="");
+    if(!valido) return;
+
+    var r = calcular(prof, fat, estado.cliente, estado.func==="sim");
+    var cidade = $("cidade").value.trim().replace(/[<>&"']/g,""), uf = selUF.value.replace(/[<>&"']/g,"");
+    var local = cidade ? cidade+(uf?"/"+uf:"") : (uf||"");
+    var elegiveis = r.linhas.filter(function(o){return o.ok});
+    var fora = r.linhas.filter(function(o){return !o.ok});
+    var maximo = Math.max.apply(null, elegiveis.map(function(o){return o.valor}));
+    var pf = r.linhas[0];
+
+    $("res-resumo").innerHTML = "<b>"+prof.n+"</b> · faturando <b>"+fmt(fat)+"/mês</b>"
+      + (local ? " · "+local : "")
+      + " · cliente "+(estado.cliente==="pf"?"pessoa física":estado.cliente==="pj"?"empresa":"PF e empresa")
+      + (estado.func==="sim" ? " · com 1 funcionário" : " · sem funcionário");
+
+    var html = "<div class='best'>"
+      + "<span class='selo'>"+checkSvg+"Mais barato pra você</span>"
+      + "<div class='nome'>"+r.melhor.nome+"</div>"
+      + "<div class='valor'>"+fmt(r.melhor.valor)+"<small>/mês</small></div>"
+      + "<p class='det'>"+r.melhor.det+".</p>";
+    if(r.economiaAno>0){
+      html += "<div class='eco'><div class='rot'>Contra ficar no CPF, você guarda</div>"
+        + "<div class='num-eco'>"+fmt(r.economiaAno)+" <small>por ano</small></div>"
+        + "<p>São "+fmt((pf.valor-r.melhor.valor))+" a menos todo mês — no CPF a conta seria "+fmt(pf.valor)+"/mês.</p></div>";
+    } else {
+      html += "<div class='eco'><div class='rot'>Nesta simulação</div>"
+        + "<div class='num-eco'>O CPF ganha</div>"
+        + "<p>Nenhum regime sai mais barato que ficar na pessoa física com esses números. Se o faturamento subir, refaz a conta.</p></div>";
+    }
+    html += "</div>";
+
+    html += "<div class='grid'>";
+    elegiveis.forEach(function(o,idx){
+      var isBest = o.id===r.melhor.id;
+      var wide = (elegiveis.length%2===1 && idx===elegiveis.length-1) ? " wide" : "";
+      html += "<div class='linha"+wide+(isBest?" is-best":"")+"' style='--cor:"+CORES[o.id]+"'>"
+        + "<div class='nome'>"+o.nome+"</div>"
+        + (isBest ? "<span class='tag'>Mais barato</span>"
+                  : o.id==="pf" ? "<span class='tag cpf'>No CPF</span>" : "")
+        + "<div class='valor'>"+fmt(o.valor)+"</div>"
+        + "<div class='pct'>por mês · "+(o.valor/fat*100).toFixed(1).replace(".",",")+"% do que você fatura</div>"
+        + "<div class='barra'><i style='width:"+Math.max(4,Math.round(o.valor/maximo*100))+"%'></i></div>"
+        + "<p class='det'>"+o.det+"</p></div>";
+    });
+    html += "</div>";
+
+    if(fora.length){
+      html += "<div class='nao-cabe'><b>Não cabe pra você (e por quê):</b><ul>"
+        + fora.map(function(o){return "<li><b style='color:#fff'>"+o.nome+":</b> "+o.det+"</li>"}).join("")
+        + "</ul></div>";
+    }
+
+    html += "<div class='prazo-res'><b>Prazo do Simples:</b> opção e cancelamento pro 1º semestre de 2027 têm janela curta — cancelamento até <b>20/12/2026</b>. Se o Simples (puro ou híbrido) é o seu caminho, decide antes de travar.</div>";
+    $("res-corpo").innerHTML = html;
+
+    var ds = dicas(r, prof, fat, estado.cliente);
+    $("dicas-corpo").innerHTML = ds.map(function(d){
+      return "<div class='dica'><div class='ic'>"+checkSvg+"</div><div><b>"+d.t+"</b><p>"+d.d+"</p></div></div>";
+    }).join("");
+
+    textoAtual = "Fiz a conta de 2027 no Imposto 1800 (@imposto1800): "+prof.n+", faturando "+fmt(fat)+"/mês"
+      + (local ? " em "+local : "") + ". "
+      + elegiveis.map(function(o){return o.nome+": "+fmt(o.valor)+"/mês"}).join(" · ")
+      + ". Mais barato: "+r.melhor.nome+" ("+fmt(r.melhor.valor)+"/mês)."
+      + (r.economiaAno>0 ? " Contra ficar no CPF, economia de "+fmt(r.economiaAno)+"/ano." : "")
+      + " Dicas: "+ds.map(function(d){return d.t}).join("; ")+"."
+      + " (Simulação educacional, não substitui contador.)";
+    $("whats").href = "https://wa.me/5562982037875?text="+encodeURIComponent(textoAtual);
+    $("cta-sub").textContent = "Mais barato: "+r.melhor.nome+" · "+fmt(r.melhor.valor)+"/mês";
+  }
+
+  $("copiar").addEventListener("click",function(){
+    var btn = this;
+    function ok(){btn.textContent="Resultado copiado ✓";setTimeout(function(){btn.textContent="Copiar resultado"},2200)}
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(textoAtual).then(ok).catch(function(){fallback()});
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=textoAtual;document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");ok()}catch(e){}ta.remove();
+    }
+  });
+
+  $("calc").addEventListener("click",function(){
+    var res = $("res");
+    res.scrollIntoView({behavior:"smooth",block:"start"});
+    res.classList.add("flash");
+    setTimeout(function(){res.classList.remove("flash")},1400);
+  });
+
+  // CTA some quando o resultado está na tela
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      $("cta-bar").classList.toggle("hide", entries[0].isIntersecting);
+    },{threshold:.12}).observe($("res"));
+  }
+
+  atualizar();
+}
+if(typeof module!=="undefined")module.exports={PROFS:PROFS,calcular:calcular,dicas:dicas,fmt:fmt};
+</script>
+
+<script>
+(function(){
+  function track(name, params){ if(typeof gtag==="function"){ gtag("event", name, params||{}); } }
+  var whats=document.getElementById("whats");
+  if(whats){ whats.addEventListener("click",function(){ track("clique_whatsapp",{event_category:"engajamento",event_label:"resultado_calculadora"}); }); }
+  document.querySelectorAll(".oferta a[data-produto]").forEach(function(a){
+    a.addEventListener("click",function(){
+      track("clique_checkout_kiwify",{event_category:"venda",event_label:a.dataset.produto,produto:a.dataset.produto,value:parseFloat(a.dataset.valor),currency:"BRL"});
+    });
+  });
+})();
+</script>
+</body>
+</html>
