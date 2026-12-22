@@ -980,3 +980,29 @@ if(typeof module!=="undefined")module.exports={PROFS:PROFS,calcular:calcular,dic
 </script>
 </body>
 </html>
+<!-- timer-kit -->
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('a[data-produto]'));
+  var alvo=links.filter(function(a){return !a.closest('#cta-bar');})[0]||links[0];
+  if(!alvo)return;
+  var box=document.createElement('div');
+  box.id='timer-kit';
+  box.setAttribute('role','timer');
+  box.setAttribute('aria-live','off');
+  box.style.cssText='background:#fff3cd;color:#7a4d00;border:1px solid #f0d48a;border-radius:12px;padding:12px 14px;margin:14px 0;text-align:center;font-weight:700;font-size:16px;line-height:1.35;';
+  alvo.parentNode.insertBefore(box,alvo);
+  var chave='kitTimerDeadline';
+  var fim=parseInt(localStorage.getItem(chave)||'0',10);
+  if(!fim){fim=Date.now()+15*60*1000;localStorage.setItem(chave,String(fim));}
+  function tick(){
+    var resta=Math.max(0,Math.round((fim-Date.now())/1000));
+    var m=String(Math.floor(resta/60)).padStart(2,'0');
+    var s=String(resta%60).padStart(2,'0');
+    box.textContent=resta>0?('⏱️ Faltam '+m+':'+s+' para decidir nesta visita — Kit por R$ 27,90 no Pix único'):('⏱️ Tempo encerrado nesta visita — o Kit continua por R$ 27,90 no Pix único');
+    if(resta===0)clearInterval(iv);
+  }
+  tick();
+  var iv=setInterval(tick,1000);
+})();
+</script>
