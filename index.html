@@ -376,6 +376,12 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
 .oferta details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .oferta summary{cursor:pointer;font-weight:800;color:#fff}
 .oferta ol{margin:10px 0 4px 20px;color:var(--mut);font-size:.9rem;line-height:1.6}
+.fuga{margin:18px 0;padding:22px;border-radius:24px;border:2px solid var(--yel);background:linear-gradient(150deg,rgba(255,212,0,.28),rgba(225,6,0,.22));box-shadow:0 18px 40px rgba(255,212,0,.22);text-align:center}
+.fuga .tag{display:inline-block;background:var(--yel);color:#141414;font-weight:900;padding:6px 12px;border-radius:999px;font-size:.8rem;letter-spacing:.06em}
+.fuga h2{font-size:1.7rem;line-height:1.08;margin:12px 0 8px}
+.fuga p{color:#fff;font-size:1rem;line-height:1.45}
+.fuga a{display:block;margin-top:16px;background:linear-gradient(120deg,var(--yel),var(--yel2));color:#141414;text-decoration:none;font-weight:900;font-size:1.15rem;padding:18px 14px;border-radius:16px}
+.fuga small{display:block;margin-top:8px;color:var(--mut);font-weight:700}
 .identidade{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:18px;color:var(--mut);font-size:.92rem;line-height:1.6}
 .identidade b{color:#fff}.identidade a{color:var(--yel)}
 </style>
@@ -398,6 +404,14 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
     <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Fontes oficiais</span>
     <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Sem e-mail, sem direct</span>
   </div>
+</section>
+
+<section class="fuga" aria-label="Kit Imposto 2027">
+  <span class="tag">A SAÍDA DENTRO DA LEI</span>
+  <h2>Não paga a roubalheira no escuro.</h2>
+  <p><b>Kit Imposto 2027:</b> ebook de 70 páginas + 18 aulas com o passo a passo pra sair do caminho caro — nano, MEI e Simples explicados em linguagem simples.</p>
+  <a href="https://pay.kiwify.com.br/1dUFNkK?split=1&amp;region=br" target="_blank" rel="noopener" data-produto="kit" data-valor="27.90">QUERO O KIT — R$ 27,90 NO PIX</a>
+  <small>Pagamento único · entrega imediata · garantia de 7 dias</small>
 </section>
 
 <main class="card" aria-label="Seus dados para a simulação">
@@ -484,6 +498,14 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
   </div>
 
   <div class="acoes">
+    <div class="fuga" style="margin:0 0 16px">
+      <span class="tag">SEU RESULTADO TEM SAÍDA</span>
+      <h2>Essa conta não precisa ser a sua.</h2>
+      <p>O <b>Kit Imposto 2027</b> mostra, passo a passo e dentro da lei, como sair do caminho caro que apareceu aqui em cima.</p>
+      <a href="https://pay.kiwify.com.br/1dUFNkK?split=1&amp;region=br" target="_blank" rel="noopener" data-produto="kit" data-valor="27.90">PEGAR O KIT — R$ 27,90</a>
+      <small>Pix único · entrega imediata · garantia de 7 dias</small>
+    </div>
+    
     <a class="whats" id="whats" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
       Receber meu passo a passo no WhatsApp
@@ -949,7 +971,7 @@ if(typeof module!=="undefined")module.exports={PROFS:PROFS,calcular:calcular,dic
   function track(name, params){ if(typeof gtag==="function"){ gtag("event", name, params||{}); } }
   var whats=document.getElementById("whats");
   if(whats){ whats.addEventListener("click",function(){ track("clique_whatsapp",{event_category:"engajamento",event_label:"resultado_calculadora"}); }); }
-  document.querySelectorAll(".oferta a[data-produto]").forEach(function(a){
+  document.querySelectorAll("a[data-produto]").forEach(function(a){
     a.addEventListener("click",function(){
       track("clique_checkout_kiwify",{event_category:"venda",event_label:a.dataset.produto,produto:a.dataset.produto,value:parseFloat(a.dataset.valor),currency:"BRL"});
     });
