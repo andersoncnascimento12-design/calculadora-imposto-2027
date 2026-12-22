@@ -384,6 +384,39 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
 .fuga small{display:block;margin-top:8px;color:var(--mut);font-weight:700}
 .identidade{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:18px;color:var(--mut);font-size:.92rem;line-height:1.6}
 .identidade b{color:#fff}.identidade a{color:var(--yel)}
+
+/* ---------- seleção com emoção / revelar resultado ---------- */
+.progresso{margin:18px 0 2px;padding:15px 16px;border-radius:18px;border:1px solid rgba(255,212,0,.45);background:linear-gradient(120deg,rgba(255,212,0,.13),rgba(225,6,0,.10))}
+.progresso-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.progresso-top b{font-size:1rem}
+.progresso-top span{color:var(--yel);font-weight:900;font-size:.86rem;white-space:nowrap}
+.progresso-barra{height:11px;border-radius:99px;background:#26262f;margin:11px 0 9px;overflow:hidden}
+.progresso-barra i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--red2),var(--org),var(--yel));transition:width .45s cubic-bezier(.2,.9,.25,1.25)}
+.progresso p{color:var(--mut);font-size:.88rem;font-weight:600}
+.step.done .num{background:#25d366;color:#052b14;box-shadow:0 6px 16px rgba(37,211,102,.35)}
+.prof-chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.prof-chips button{border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mut);font-weight:800;font-size:.9rem;padding:10px 14px;border-radius:99px;cursor:pointer;transition:transform .12s,background .15s,color .15s}
+.prof-chips button:active{transform:scale(.94)}
+.prof-chips button.on{background:linear-gradient(140deg,var(--yel),var(--yel2));border-color:var(--yel);color:#141414;box-shadow:0 10px 24px rgba(255,212,0,.25);animation:pop .32s cubic-bezier(.2,.9,.3,1.4)}
+.seg button.on,.atalhos button.on{animation:pop .32s cubic-bezier(.2,.9,.3,1.4)}
+.atalhos button{padding:10px 15px;font-size:.92rem}
+@keyframes pop{0%{transform:scale(.9)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+.final{margin:22px 0 4px;text-align:center}
+.final-txt{font-weight:900;font-size:1.06rem;margin-bottom:12px}
+.ver-resultado{width:100%;padding:20px 16px;border:0;border-radius:19px;cursor:pointer;background:linear-gradient(120deg,var(--red2),var(--red) 55%,#b00500);color:#fff;font-size:1.28rem;font-weight:900;letter-spacing:.01em;box-shadow:0 20px 42px rgba(225,6,0,.5),inset 0 1px 0 rgba(255,255,255,.3);animation:pulso 1.6s ease-in-out infinite}
+.ver-resultado:active{transform:scale(.98)}
+.ver-resultado:disabled{opacity:.85;animation:none;cursor:wait}
+@keyframes pulso{0%,100%{box-shadow:0 20px 42px rgba(225,6,0,.45),0 0 0 0 rgba(255,43,31,.55)}50%{box-shadow:0 20px 42px rgba(225,6,0,.55),0 0 0 13px rgba(255,43,31,0)}}
+.final-sub{color:var(--dim);font-size:.83rem;font-weight:700;margin-top:10px}
+.cta{animation:pulso 1.6s ease-in-out infinite}
+.res.oculto{display:none}
+.res.revelado{animation:sobe .55s cubic-bezier(.2,.9,.25,1.15)}
+@keyframes sobe{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.tremer{animation:treme .45s ease-in-out}
+@keyframes treme{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.confete{position:fixed;top:-14px;width:9px;height:14px;border-radius:2px;z-index:80;pointer-events:none;animation:cai 1.5s ease-in forwards}
+@keyframes cai{to{transform:translateY(105vh) rotate(680deg);opacity:.15}}
+@media (prefers-reduced-motion:reduce){.ver-resultado,.cta,.prof-chips button.on,.seg button.on,.atalhos button.on,.res.revelado,.tremer,.confete{animation:none!important}}
 </style>
 </head>
 <body>
@@ -398,7 +431,7 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
 <section class="hero">
   <p class="eyebrow">Calculadora gratuita · sem cadastro</p>
   <h1>Quanto você vai pagar de imposto em <span class="ano">2027</span>?</h1>
-  <p class="sub">Pra quem trabalha por conta e ganha perto de <b>R$ 1.800/mês</b>: diarista, motoboy, barbeiro, manicure, autônomo. Responde 5 coisas e vê, lado a lado, o tamanho da conta em cada caminho — <b>tudo dentro da lei</b>.</p>
+  <p class="sub">Pra quem trabalha por conta e ganha perto de <b>R$ 1.800/mês</b>: diarista, motoboy, barbeiro, manicure, autônomo. Seleciona as opções aqui embaixo, aperta <b>VER MEU RESULTADO</b> e descobre, lado a lado, o tamanho da conta em cada caminho — <b>tudo dentro da lei</b>.</p>
   <div class="chips">
     <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Resultado na hora</span>
     <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Fontes oficiais</span>
@@ -415,11 +448,16 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
 </section>
 
 <main class="card" aria-label="Seus dados para a simulação">
+  <div class="progresso" aria-live="polite">
+    <div class="progresso-top"><b>Monte sua conta</b><span id="progresso-txt">0 de 5 selecionados</span></div>
+    <div class="progresso-barra" role="progressbar" aria-label="Progresso da seleção" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progresso-barra"><i id="progresso-fill"></i></div>
+    <p id="progresso-hint">Toca nas opções. No final, aperta o botão vermelho e descobre seu número.</p>
+  </div>
 
-  <section class="step">
+  <section class="step" id="step-1">
     <div class="step-head"><span class="num">1</span>
       <div><label for="prof-busca">O que você faz?</label>
-      <p class="hint">São 42 profissões. Digita pra buscar a sua.</p></div>
+      <p class="hint">Toca na sua — ou digita pra buscar entre 42 profissões.</p></div>
     </div>
     <div class="field">
       <input type="text" id="prof-busca" autocomplete="off" role="combobox" aria-expanded="false"
@@ -427,10 +465,11 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
       <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
       <div class="lista-prof" id="lista-prof" role="listbox" aria-label="Profissões"></div>
     </div>
+    <div class="prof-chips" id="prof-chips" aria-label="Profissões rápidas"></div>
     <div class="prof-meta" id="prof-meta"></div>
   </section>
 
-  <section class="step">
+  <section class="step" id="step-2">
     <div class="step-head"><span class="num">2</span>
       <div><label for="fat">Quanto entra por mês, em média?</label>
       <p class="hint">O total que cai pra você, antes de qualquer imposto. Arrasta ou digita.</p></div>
@@ -447,10 +486,10 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
     <p class="erro" id="fat-erro" role="alert">Coloca quanto entra por mês, entre R$ 1 e R$ 200.000.</p>
   </section>
 
-  <section class="step">
+  <section class="step" id="step-3">
     <div class="step-head"><span class="num">3</span>
       <div><label for="cidade">Sua cidade / UF</label>
-      <p class="hint">ISS e regras locais mudam por cidade — entra no seu resumo.</p></div>
+      <p class="hint">Opcional. ISS e regras locais mudam por cidade — entra no seu resumo.</p></div>
     </div>
     <div class="cidade-grid">
       <div class="field"><input type="text" id="cidade" placeholder="Ex.: Anápolis" autocomplete="address-level2" aria-label="Sua cidade"></div>
@@ -458,7 +497,7 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
     </div>
   </section>
 
-  <section class="step">
+  <section class="step" id="step-4">
     <div class="step-head"><span class="num">4</span>
       <div><span class="lbl" id="lbl-cliente">Quem paga você?</span>
       <p class="hint">Empresa que toma crédito muda a conta do Simples.</p></div>
@@ -470,7 +509,7 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
     </div>
   </section>
 
-  <section class="step">
+  <section class="step" id="step-5">
     <div class="step-head"><span class="num">5</span>
       <div><span class="lbl" id="lbl-func">Tem funcionário registrado?</span>
       <p class="hint">Encargos de 1 funcionário entram na conta.</p></div>
@@ -481,9 +520,15 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
     </div>
   </section>
 
+  <div class="final">
+    <p class="final-txt" id="final-txt">Selecionou? Agora vem a parte boa.</p>
+    <button type="button" class="ver-resultado" id="ver-resultado">VER MEU RESULTADO &#8594;</button>
+    <p class="final-sub" id="final-sub">Grátis · sem cadastro · resultado na hora</p>
+  </div>
+
 </main>
 
-<section class="res" id="res" aria-label="Resultado da simulação">
+<section class="res oculto" id="res" aria-label="Resultado da simulação">
   <div class="res-head">
     <p class="eyebrow">Seu resultado</p>
     <h2>Sua conta por mês em 2027</h2>
@@ -574,7 +619,7 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
 </div>
 
 <div class="cta-bar" id="cta-bar">
-  <button type="button" class="cta" id="calc">Ver minha conta de 2027
+  <button type="button" class="cta" id="calc">Ver meu resultado
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
   </button>
   <p class="cta-sub" id="cta-sub"></p>
@@ -745,9 +790,33 @@ function dicas(r, prof, fat, cliente){
 
 if(typeof document!=="undefined"){
   var $ = function(id){return document.getElementById(id)};
-  var estado = {prof:0, cliente:"pf", func:"nao"};
+  var estado = {prof:0, cliente:"pf", func:"nao", revelado:false, tocados:{}};
   var textoAtual = "";
 
+
+
+  // ---- seleção com emoção: progresso, check por passo, vibração ----
+  var HINTS = ["Toca nas opções. No final, aperta o botão vermelho e descobre seu número.",
+    "1 já foi. Continua selecionando…",
+    "2 de 5. Tá montando sua conta de verdade.",
+    "3 de 5. Falta pouco pro seu número aparecer.",
+    "4 de 5. Cidade é opcional — já pode apertar o botão vermelho.",
+    "Tudo selecionado. Aperta VER MEU RESULTADO e descobre."];
+  function marcar(n){
+    if(estado.tocados[n]) return;
+    estado.tocados[n] = true;
+    var st = $("step-"+n);
+    if(st){ st.classList.add("done"); var num = st.querySelector(".num"); if(num) num.textContent = "\u2713"; }
+    var qtd = Object.keys(estado.tocados).length;
+    $("progresso-txt").textContent = qtd+" de 5 selecionados";
+    $("progresso-fill").style.width = (qtd/5*100)+"%";
+    $("progresso-barra").setAttribute("aria-valuenow", qtd);
+    $("progresso-hint").textContent = HINTS[qtd];
+    if(qtd>=4 && !estado.revelado) $("final-txt").textContent = "Tá pronto. Aperta e descobre quanto vão te cobrar.";
+    if(estado.revelado) $("final-txt").textContent = "Mudou a seleção — resultado atualizado aqui embaixo \u2193";
+    if(navigator.vibrate) navigator.vibrate(14);
+    if(!estado.revelado) $("cta-sub").textContent = qtd+"/5 selecionados — no final aperta VER MEU RESULTADO";
+  }
 
   // ---- UF ----
   var UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
@@ -778,11 +847,26 @@ if(typeof document!=="undefined"){
   busca.addEventListener("keydown",function(e){if(e.key==="Escape")fecharLista()});
   lista.addEventListener("click",function(e){
     var b = e.target.closest("button[data-i]"); if(!b) return;
-    estado.prof = +b.dataset.i; fecharLista(); atualizar();
+    estado.prof = +b.dataset.i; fecharLista(); marcar(1); renderChips(); atualizar();
   });
   document.addEventListener("click",function(e){
     if(!e.target.closest(".field") && lista.classList.contains("open")) fecharLista();
   });
+
+
+  // ---- profissão: atalhos de toque ----
+  var CHIPS = [[0,"Diarista"],[1,"Motoboy"],[2,"Barbeiro"],[3,"Manicure"],[8,"Vendedor(a)"],[41,"Outro"]];
+  function renderChips(){
+    $("prof-chips").innerHTML = CHIPS.map(function(c){
+      return "<button type='button' data-i='"+c[0]+"' class='"+(c[0]===estado.prof && estado.tocados[1] ? "on":"")+"' aria-pressed='"+(c[0]===estado.prof && !!estado.tocados[1])+"'>"+c[1]+"</button>";
+    }).join("");
+  }
+  $("prof-chips").addEventListener("click",function(e){
+    var b = e.target.closest("button[data-i]"); if(!b) return;
+    estado.prof = +b.dataset.i; busca.value = PROFS[estado.prof].n;
+    marcar(1); renderChips(); atualizar();
+  });
+  renderChips();
 
   // ---- faturamento: slider + input + atalhos ----
   var fatInput = $("fat"), slider = $("fat-slider");
@@ -791,10 +875,10 @@ if(typeof document!=="undefined"){
     return "<button type='button' data-v='"+v+"'>"+fmt0(v)+"</button>"}).join("");
   $("atalhos").addEventListener("click",function(e){
     var b=e.target.closest("button[data-v]"); if(!b) return;
-    fatInput.value = b.dataset.v; atualizar();
+    fatInput.value = b.dataset.v; marcar(2); atualizar();
   });
-  slider.addEventListener("input",function(){fatInput.value = slider.value; atualizar()});
-  fatInput.addEventListener("input",atualizar);
+  slider.addEventListener("input",function(){fatInput.value = slider.value; marcar(2); atualizar()});
+  fatInput.addEventListener("input",function(){marcar(2); atualizar()});
 
   // ---- segmentados ----
   function seg(id, chave){
@@ -803,12 +887,12 @@ if(typeof document!=="undefined"){
       var b = e.target.closest("button[data-v]"); if(!b) return;
       el.querySelectorAll("button").forEach(function(x){
         x.classList.toggle("on",x===b); x.setAttribute("aria-pressed",x===b?"true":"false")});
-      estado[chave] = b.dataset.v; atualizar();
+      estado[chave] = b.dataset.v; marcar(chave==="cliente" ? 4 : 5); atualizar();
     });
   }
   seg("cliente","cliente"); seg("func","func");
-  $("cidade").addEventListener("input",atualizar);
-  selUF.addEventListener("change",atualizar);
+  $("cidade").addEventListener("input",function(){if(this.value.trim()) marcar(3); atualizar()});
+  selUF.addEventListener("change",function(){if(this.value) marcar(3); atualizar()});
 
   // ---- parâmetros de link (prof/fat/cliente/func/cidade/uf) ----
   (function(){
@@ -932,7 +1016,7 @@ if(typeof document!=="undefined"){
     if(oe){ oe.innerHTML = r.economiaAno>0
       ? "No seu resultado, sair do CPF guarda <b>"+fmt(r.economiaAno)+" por ano</b>. O kit custa <b>R$ 27,90 uma vez</b> e mostra o caminho em 70 páginas e 18 aulas."
       : "Ebook de <b>70 páginas e 18 aulas</b> em linguagem simples, pra você se organizar antes da conta de 2027 chegar."; }
-    $("cta-sub").textContent = "Mais barato: "+r.melhor.nome+" · "+fmt(r.melhor.valor)+"/mês";
+    $("cta-sub").textContent = estado.revelado ? "Mais barato: "+r.melhor.nome+" · "+fmt(r.melhor.valor)+"/mês" : Object.keys(estado.tocados).length+"/5 selecionados — no final aperta VER MEU RESULTADO";
   }
 
   $("copiar").addEventListener("click",function(){
@@ -947,12 +1031,86 @@ if(typeof document!=="undefined"){
     }
   });
 
-  $("calc").addEventListener("click",function(){
-    var res = $("res");
-    res.scrollIntoView({behavior:"smooth",block:"start"});
-    res.classList.add("flash");
-    setTimeout(function(){res.classList.remove("flash")},1400);
-  });
+  // ---- revelar: suspense curto, contagem do valor, confete ----
+  function contar(el){
+    if(!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var original = el.innerHTML;
+    var m = original.match(/R\$ ([\d.]+,\d{2})/);
+    if(!m) return;
+    var alvo = parseFloat(m[1].replace(/\./g,"").replace(",","."));
+    var inicio = null;
+    function passo(ts){
+      if(!inicio) inicio = ts;
+      var p = Math.min(1,(ts-inicio)/950);
+      var v = alvo*(1-Math.pow(1-p,3));
+      el.innerHTML = original.replace(m[0], fmt(v));
+      if(p<1) requestAnimationFrame(passo); else el.innerHTML = original;
+    }
+    requestAnimationFrame(passo);
+  }
+  function confete(){
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var cores = ["#ffd400","#ff2b1f","#ffffff","#ffb300"];
+    for(var i=0;i<28;i++){
+      var c = document.createElement("span");
+      c.className = "confete";
+      c.style.left = (Math.random()*100)+"vw";
+      c.style.background = cores[i%cores.length];
+      c.style.animationDelay = (Math.random()*0.35)+"s";
+      c.style.transform = "rotate("+(Math.random()*180)+"deg)";
+      document.body.appendChild(c);
+      (function(el){ setTimeout(function(){el.remove()},2200); })(c);
+    }
+  }
+  var revelando = false;
+  function revelar(){
+    if(revelando) return;
+    var fat = parseFloat(fatInput.value)||0;
+    if(!(fat>0 && fat<=200000)){
+      var box = document.querySelector(".fat-box");
+      box.classList.remove("tremer"); void box.offsetWidth; box.classList.add("tremer");
+      box.scrollIntoView({behavior:"smooth",block:"center"});
+      fatInput.focus();
+      return;
+    }
+    var res = $("res"), btn = $("ver-resultado"), cta = $("calc");
+    if(estado.revelado){
+      atualizar();
+      res.scrollIntoView({behavior:"smooth",block:"start"});
+      res.classList.add("flash");
+      contar(res.querySelector(".best .valor"));
+      setTimeout(function(){res.classList.remove("flash")},1400);
+      return;
+    }
+    revelando = true;
+    btn.disabled = true; cta.disabled = true;
+    var frases = ["Somando o imposto novo\u2026","Comparando CPF, nano, MEI e Simples\u2026","Achando o caminho mais barato pra você\u2026"];
+    var fi = 0;
+    btn.textContent = frases[0];
+    $("final-sub").textContent = "Segura aí — seu número tá saindo.";
+    if(navigator.vibrate) navigator.vibrate([18,40,18]);
+    var troca = setInterval(function(){ fi++; if(fi<frases.length) btn.textContent = frases[fi]; }, 380);
+    setTimeout(function(){
+      clearInterval(troca);
+      estado.revelado = true;
+      atualizar();
+      res.classList.remove("oculto");
+      res.classList.add("revelado","flash");
+      btn.disabled = false; cta.disabled = false; revelando = false;
+      btn.innerHTML = "RESULTADO REVELADO \u2713 — VER DE NOVO";
+      $("final-txt").textContent = "Aí está. Mudou alguma opção? O resultado atualiza na hora.";
+      $("final-sub").textContent = "Grátis · sem cadastro · resultado na hora";
+      if(typeof gtag==="function") gtag("event","clique_ver_resultado",{event_category:"engajamento",event_label:"revelar_resultado"});
+      confete();
+      if(navigator.vibrate) navigator.vibrate([25,50,60]);
+      res.scrollIntoView({behavior:"smooth",block:"start"});
+      contar(res.querySelector(".best .valor"));
+      contar(res.querySelector(".eco .num-eco"));
+      setTimeout(function(){res.classList.remove("flash")},1600);
+    }, 1150);
+  }
+  $("ver-resultado").addEventListener("click", revelar);
+  $("calc").addEventListener("click", revelar);
 
   // CTA some quando o resultado está na tela
   if("IntersectionObserver" in window){
