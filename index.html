@@ -956,9 +956,9 @@ if(typeof document!=="undefined"){
 
   // CTA some quando o resultado está na tela
   if("IntersectionObserver" in window){
-    new IntersectionObserver(function(entries){
-      $("cta-bar").classList.toggle("hide", entries[0].isIntersecting);
-    },{threshold:.12}).observe($("res"));
+    var vis=new Set();var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});
+      $("cta-bar").classList.toggle("hide", vis.size>0);
+    },{threshold:.12});document.querySelectorAll("#res,.fuga,.oferta,a[data-produto]").forEach(function(el){obs.observe(el)});
   }
 
   atualizar();
