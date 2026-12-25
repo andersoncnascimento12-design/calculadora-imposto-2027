@@ -426,6 +426,13 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
 @keyframes cai{to{transform:translateY(105vh) rotate(680deg);opacity:.15}}
 @media (prefers-reduced-motion:reduce){.ver-resultado,.cta,.prof-chips button.on,.seg button.on,.atalhos button.on,.res.revelado,.tremer,.confete{animation:none!important}}
 
+/* ---------- resultado travado ---------- */
+.travado{position:relative;overflow:hidden}
+.travado .blur{filter:blur(9px);user-select:none;pointer-events:none}
+.cadeado{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px;background:rgba(10,10,12,.45);z-index:2}
+.cadeado .ic{font-size:2rem;line-height:1}
+.cadeado b{font-size:1.05rem}
+.cadeado span{color:var(--mut);font-size:.9rem;max-width:320px}
 /* ---------- relatorio / refinamento / exemplo ---------- */
 .refino{margin:20px 0 2px;padding:14px 16px;border:1px dashed var(--line2);border-radius:16px;background:rgba(255,255,255,.02)}
 .refino b{font-size:1rem}
@@ -551,7 +558,7 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
   <div class="final">
     <p class="final-txt" id="final-txt">Profissão + valor já bastam.</p>
     <button type="button" class="ver-resultado" id="ver-resultado">VER MEU RESULTADO &#8594;</button>
-    <p class="final-sub" id="final-sub">Grátis · sem cadastro · resultado na hora · refinamento opcional acima</p>
+    <p class="final-sub" id="final-sub">Grátis: seu custo no CPF · comparação completa no relatório R$ 9,90</p>
   </div>
 
 </main>
@@ -568,17 +575,17 @@ footer .assinatura i{font-style:normal;color:var(--yel)}
     <div class="relatorio">
       <span class="tag">RELATÓRIO DETALHADO · R$ 9,90</span>
       <h3>Seu plano de ação, não só o número.</h3>
-      <p>A calculadora mostrou as <b>estimativas por cenário</b>. O relatório detalhado transforma o seu perfil em decisão: o que fazer em cada caminho, na ordem certa, <b>dentro da lei</b>.</p>
+      <p>A calculadora mostrou grátis seu custo estimado no CPF. A <b>comparação completa de regimes, tetos e plano</b> está travada — o relatório detalhado transforma o seu perfil em decisão: o que fazer em cada caminho, na ordem certa, <b>dentro da lei</b>.</p>
       <ul>
         <li><b>Plano de ação por perfil:</b> nanoempreendedor, MEI, Simples ou CPF — o que vale pro seu caso e o que descartar.</li>
         <li><b>Checklist de 30 dias</b> pra se adequar em janeiro e fevereiro, antes da cobrança nova começar em <b>01/03/2027</b>.</li>
         <li><b>Perguntas prontas pro contador</b> confirmar enquadramento, CNAE e teto sem você pagar consulta no escuro.</li>
       </ul>
       <div class="exemplo">
-        <b class="tit">Exemplo calculado nesta página (simulação)</b>
-        <p>Diarista faturando <b>R$ 1.800/mês</b>, cliente pessoa física, sem funcionário: no CPF, <b>R$ 547,20/mês</b>; nanoempreendedor, <b>R$ 166,00/mês</b>; Simples puro, <b>R$ 283,00/mês</b>; Simples híbrido, <b>R$ 387,76/mês</b>. MEI não entra porque diarista não está na lista do MEI. Diferença estimada entre CPF e nano: <b>R$ 381,20/mês (R$ 4.574,40/ano)</b> — simulação, sem economia garantida. É esse tipo de conta, pro seu perfil, que o relatório destrincha.</p>
+        <b class="tit">O que você desbloqueia</b>
+        <p>Comparação dos cenários pro seu perfil (nanoempreendedor, MEI, Simples puro, Simples híbrido e CPF, quando cabem), menor estimativa, tetos de 2027 — incluindo o teto do MEI de <b>R$ 110.000/ano</b> — e o plano de ação. Relatório por perfil, em PDF, sem personalização com seu nome — estimativas de simulação, sem economia garantida e sem substituir contador.</p>
       </div>
-      <a id="btn-relatorio" href="https://pay.kiwify.com.br/Lp11iIM" target="_blank" rel="noopener" data-relatorio="pendente-kiwify" data-produto="relatorio" data-valor="9.90">QUERO O RELATÓRIO — R$ 9,90<small>Pix, cartão ou boleto · garantia de 7 dias (padrão Kiwify)</small></a>
+      <a id="btn-relatorio" href="https://pay.kiwify.com.br/Lp11iIM" target="_blank" rel="noopener" data-relatorio="pendente-kiwify" data-produto="relatorio" data-valor="9.90">DESBLOQUEAR MINHA COMPARAÇÃO — R$ 9,90<small>Pix, cartão ou boleto · garantia de 7 dias</small></a>
     </div>
 
     <div class="oferta">
@@ -997,15 +1004,9 @@ if(typeof document!=="undefined"){
     document.querySelectorAll("#atalhos button").forEach(function(b){
       b.classList.toggle("on", +b.dataset.v===fat)});
 
-    // dica de teto (MEI: média mensal anualizada x12 contra R$ 110.000/ano, ano completo)
+    // tetos fazem parte da comparação travada: dica generica, sem revelar enquadramento
     var th = $("teto-hint");
-    if(fat>0 && fat<=TETO_NANO_MES)
-      th.innerHTML = "Nesse valor você <b>cabe no nanoempreendedor</b> (média de até ~"+fmt0(TETO_NANO_MES)+"/mês nesta simulação): isento de CBS/IBS.";
-    else if(fat>0 && meiCabeMediaMensal(fat))
-      th.innerHTML = "Passou do nano (~"+fmt0(TETO_NANO_MES)+"/mês de média), mas a receita anual estimada de <b>"+fmt0(fat*12)+"</b> ainda <b>cabe no teto do MEI de 2027</b> (R$ 110.000/ano, ano completo)"+(prof.mei?".":" — só que sua profissão não está na lista do MEI.");
-    else if(fat>0)
-      th.innerHTML = "Receita anual estimada de <b>"+fmt0(fat*12)+"</b> acima do teto do MEI de 2027 (R$ 110.000/ano, ano completo): a comparação fica entre <b>CPF, Simples puro e híbrido</b>.";
-    else th.innerHTML = "Digita quanto entra por mês pra ver em qual teto você cabe.";
+    th.innerHTML = fat>0 ? "Aperta VER MEU RESULTADO pra ver seu custo estimado no CPF. A comparação completa de regimês e tetos fica no relatório." : "Digita quanto entra por mês pra ver seu custo estimado no CPF em 2027.";
 
     var valido = fat>0 && fat<=200000;
     $("fat-erro").classList.toggle("show", !valido && fatInput.value!=="");
@@ -1025,62 +1026,46 @@ if(typeof document!=="undefined"){
       + (estado.func==="sim" ? " · com 1 funcionário" : " · sem funcionário");
 
     var html = "<div class='best'>"
-      + "<span class='selo'>"+checkSvg+"Estimativas por cenário</span>"
-      + "<div class='nome'>"+r.melhor.nome+"</div>"
-      + "<div class='valor'>"+fmt(r.melhor.valor)+"<small>/mês</small></div>"
-      + "<p class='det'>"+r.melhor.det+".</p>";
-    if(r.economiaAno>0){
-      html += "<div class='eco'><div class='rot'>Diferença estimada entre cenários (CPF x menor estimativa)</div>"
-        + "<div class='num-eco'>"+fmt(r.economiaAno)+" <small>por ano</small></div>"
-        + "<p>Diferença estimada de "+fmt((pf.valor-r.melhor.valor))+"/mês entre as estimativas — no CPF, "+fmt(pf.valor)+"/mês. Simulação, sem economia garantida.</p></div>";
-    } else {
-      html += "<div class='eco'><div class='rot'>Nesta simulação</div>"
-        + "<div class='num-eco'>Menor estimativa: CPF</div>"
-        + "<p>Nesta simulação, nenhum outro cenário ficou abaixo da estimativa da pessoa física. Se o faturamento subir, refaz a conta.</p></div>";
-    }
-    html += "</div>";
+      + "<span class='selo'>"+checkSvg+"Estimativas por cenário · seu número grátis</span>"
+      + "<div class='nome'>No CPF, você pagaria cerca de</div>"
+      + "<div class='valor'>"+fmt(pf.valor)+"<small>/mês</small></div>"
+      + "<p class='det'>"+pf.det+". Estimativa de simulação, sem garantia — o relatório mostra os outros caminhos dentro da lei pro seu perfil.</p>"
+      + "</div>";
 
-    html += "<div class='grid'>";
+    html += "<div class='grid travado'><div class='blur' aria-hidden='true'>";
     elegiveis.forEach(function(o,idx){
-      var isBest = o.id===r.melhor.id;
       var wide = (elegiveis.length%2===1 && idx===elegiveis.length-1) ? " wide" : "";
-      html += "<div class='linha"+wide+(isBest?" is-best":"")+"' style='--cor:"+CORES[o.id]+"'>"
+      html += "<div class='linha"+wide+"' style='--cor:"+CORES[o.id]+"'>"
         + "<div class='nome'>"+o.nome+"</div>"
-        + (isBest ? "<span class='tag'>Menor estimativa</span>"
-                  : o.id==="pf" ? "<span class='tag cpf'>No CPF</span>" : "")
         + "<div class='valor'>"+fmt(o.valor)+"</div>"
-        + "<div class='pct'>por mês · "+(o.valor/fat*100).toFixed(1).replace(".",",")+"% do que você fatura</div>"
+        + "<div class='pct'>por mês</div>"
         + "<div class='barra'><i style='width:"+Math.max(4,Math.round(o.valor/maximo*100))+"%'></i></div>"
         + "<p class='det'>"+o.det+"</p></div>";
     });
-    html += "</div>";
+    html += "</div><div class='cadeado'><div class='ic'>🔒</div><b>Comparação travada</b><span>Qual regime compensa, menor estimativa, tetos e plano de ação estão no Relatório de R$ 9,90.</span></div></div>";
 
     if(fora.length){
-      html += "<div class='nao-cabe'><b>Não cabe pra você (e por quê):</b><ul>"
+      html += "<div class='nao-cabe travado'><div class='blur' aria-hidden='true'><b>Não cabe pra você (e por quê):</b><ul>"
         + fora.map(function(o){return "<li><b style='color:#fff'>"+o.nome+":</b> "+o.det+"</li>"}).join("")
-        + "</ul></div>";
+        + "</ul></div><div class='cadeado'><div class='ic'>🔒</div><b>Motivos no relatório</b></div></div>";
     }
 
     $("res-corpo").innerHTML = html;
 
     var ds = dicas(r, prof, fat, estado.cliente);
-    $("dicas-corpo").innerHTML = ds.map(function(d){
+    $("dicas-corpo").innerHTML = "<div class='travado'><div class='blur' aria-hidden='true'>" + ds.map(function(d){
       return "<div class='dica'><div class='ic'>"+checkSvg+"</div><div><b>"+d.t+"</b><p>"+d.d+"</p></div></div>";
-    }).join("");
+    }).join("") + "</div><div class='cadeado'><div class='ic'>🔒</div><b>Plano de ação no relatório</b><span>Checklist de 30 dias e perguntas prontas pro contador.</span></div></div>";
 
-    textoAtual = "Quero meu passo a passo. Fiz a conta de 2027 no Imposto 1800 (@imposto1800): "+prof.n+", faturando "+fmt(fat)+"/mês"
-      + (local ? " em "+local : "") + ". "
-      + elegiveis.map(function(o){return o.nome+": "+fmt(o.valor)+"/mês"}).join(" · ")
-      + ". Estimativas por cenário; menor estimativa: "+r.melhor.nome+" ("+fmt(r.melhor.valor)+"/mês)."
-      + (r.economiaAno>0 ? " Diferença estimada contra o CPF: "+fmt(r.economiaAno)+"/ano (simulação, sem garantia)." : "")
-      + " Dicas: "+ds.map(function(d){return d.t}).join("; ")+"."
+    textoAtual = "Fiz a conta de 2027 no Imposto 1800 (@imposto1800): "+prof.n+", faturando "+fmt(fat)+"/mês"
+      + (local ? " em "+local : "") + ". No CPF, pagaria cerca de "+fmt(pf.valor)+"/mês (estimativa de simulação, sem garantia). Quero entender os outros caminhos dentro da lei."
       + " (Simulação educacional, não substitui contador.)";
     $("whats").href = "https://wa.me/5562982037875?text="+encodeURIComponent(textoAtual);
     var oe=$("oferta-economia");
-    if(oe){ oe.innerHTML = r.economiaAno>0
-      ? "No seu resultado, a diferença estimada entre o CPF e o menor cenário é de <b>"+fmt(r.economiaAno)+" por ano</b> (simulação, sem garantia). O kit custa <b>R$ 27,90 uma vez</b> (Pix, cartão ou boleto) e mostra cada caminho em 70 páginas e 18 aulas — sem promessa de economia garantida."
-      : "Ebook de <b>70 páginas e 18 aulas</b> em linguagem simples, pra você se organizar antes da conta de 2027 chegar."; }
-    $("cta-sub").textContent = estado.revelado ? "Menor estimativa: "+r.melhor.nome+" · "+fmt(r.melhor.valor)+"/mês" : ((estado.tocados[1]?1:0)+(estado.tocados[2]?1:0))+"/2 essenciais — aperta VER MEU RESULTADO";
+    if(oe){ oe.innerHTML = "No CPF, sua estimativa é <b>"+fmt(pf.valor)+"/mês</b> (simulação, sem garantia). O kit custa <b>R$ 27,90 uma vez</b> (Pix, cartão ou boleto) e mostra cada caminho em 70 páginas e 18 aulas — sem promessa de economia garantida."; }
+    var br=$("btn-relatorio");
+    if(br){ br.innerHTML = "DESBLOQUEAR MINHA COMPARAÇÃO — R$ 9,90<small>Você pagaria ~"+fmt(pf.valor)+"/mês no CPF · Pix, cartão ou boleto · garantia de 7 dias</small>"; }
+    $("cta-sub").textContent = estado.revelado ? "No CPF: ~"+fmt(pf.valor)+"/mês · comparação no relatório" : ((estado.tocados[1]?1:0)+(estado.tocados[2]?1:0))+"/2 essenciais — aperta VER MEU RESULTADO";
   }
 
   $("copiar").addEventListener("click",function(){
@@ -1159,7 +1144,7 @@ if(typeof document!=="undefined"){
       btn.disabled = false; cta.disabled = false; revelando = false;
       btn.innerHTML = "RESULTADO REVELADO \u2713 — VER DE NOVO";
       $("final-txt").textContent = "Aí está. Mudou alguma opção? O resultado atualiza na hora.";
-      $("final-sub").textContent = "Grátis · sem cadastro · resultado na hora";
+      $("final-sub").textContent = "Seu custo no CPF acima · comparação travada no relatório R$ 9,90";
       if(typeof gtag==="function") gtag("event","clique_ver_resultado",{event_category:"engajamento",event_label:"revelar_resultado"});
       confete();
       if(navigator.vibrate) navigator.vibrate([25,50,60]);
